@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Platform</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .product { border: 1px solid #ccc; padding: 10px; width: 200px; display: inline-block; margin: 10px; }
+        .cart { margin-top: 20px; }
+        button { padding: 6px 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Task-03: Local Store E-commerce Platform</h2>
+
+<div id="products"></div>
+
+<h3>Your Cart</h3>
+<ul id="cartList"></ul>
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<script>
+let products = [
+    { id: 1, name: "Shirt", price: 500 },
+    { id: 2, name: "Shoes", price: 1200 },
+    { id: 3, name: "Watch", price: 999 }
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadProducts() {
+    let html = "";
+    products.forEach(p => {
+        html += `
+        <div class="product">
+            <h4>${p.name}</h4>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>`;
+    });
+    document.getElementById("products").innerHTML = html;
+}
+
+function addToCart(id) {
+    let p = products.find(i => i.id === id);
+    cart.push(p);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function displayCart() {
+    let html = "";
+    let total = 0;
+
+    cart.forEach((item, i) => {
+        total += item.price;
+        html += `<li>${item.name} - ₹${item.price}
+            <button onclick="removeItem(${i})">Remove</button>
+        </li>`;
+    });
+
+    document.getElementById("cartList").innerHTML = html;
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+loadProducts();
+displayCart();
+</script>
+
+</body>
+</html>
